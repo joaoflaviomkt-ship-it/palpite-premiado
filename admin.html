@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palpite Premiado | Painel Admin</title>
+  <style>
+    :root{
+      --green:#07833d; --blue:#152b85; --yellow:#ffd93d; --navy:#071640; --muted:#aab6ce; --border:rgba(255,255,255,.12); --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html,body{max-width:100%;overflow-x:hidden}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 10% 10%, rgba(255,217,61,.15), transparent 28%),radial-gradient(circle at 90% 20%, rgba(10,160,77,.2), transparent 30%),linear-gradient(135deg,#061226,#0a1025 60%,#061226);color:var(--white);min-height:100vh}
+    header{padding:26px 20px 10px;max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center}
+    .brand{display:flex;align-items:center;gap:14px}.brand-mark{width:50px;height:50px;border-radius:18px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:950;font-size:24px;box-shadow:0 16px 40px rgba(255,217,61,.22)}
+    h1{font-size:clamp(26px,4vw,44px);line-height:1.02;margin:0;font-weight:950;letter-spacing:-.04em}
+    .pill{border:1px solid var(--border);border-radius:999px;padding:10px 14px;color:#dce5ff;background:rgba(255,255,255,.06);font-weight:800;font-size:13px;white-space:nowrap}
+    main{width:min(1180px,100%);margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:minmax(330px,1.05fr) minmax(330px,.95fr);gap:22px;align-items:start}
+    .panel,.preview-panel{border:1px solid var(--border);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));box-shadow:0 28px 80px rgba(0,0,0,.28);overflow:hidden}
+    .panel-head{padding:22px 22px 0}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#b7c3df;font-weight:900}h2{margin:8px 0 6px;font-size:26px;line-height:1.1;letter-spacing:-.03em}.desc{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+    form{padding:22px;display:grid;gap:16px}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:8px;font-size:12px;font-weight:900;color:#d9e4ff;text-transform:uppercase;letter-spacing:.05em}
+    input,textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(6,15,32,.78);color:#fff;padding:14px;font-size:15px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    textarea{min-height:88px;resize:vertical;line-height:1.45} input:focus,textarea:focus{border-color:rgba(255,217,61,.65);box-shadow:0 0 0 4px rgba(255,217,61,.1)}
+    .logo-uploader{display:grid;gap:10px;padding:14px;border:1px dashed rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.04)}
+    .logo-preview{width:92px;height:92px;border-radius:24px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+    .logo-preview img{width:100%;height:100%;object-fit:contain;display:none}
+    .logo-preview span{color:#071640;font-weight:950;font-size:28px}
+    .small-note{font-size:12px;color:#c8d3eb;line-height:1.5;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+    button,.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:950;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.18s transform ease}
+    button:hover,.btn:hover{transform:translateY(-1px)} .primary{background:var(--yellow);color:var(--navy)} .secondary{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.12)} .success{background:#0bd66f;color:#041b0e}
+    .link-box{margin-top:16px;border:1px dashed rgba(255,255,255,.28);border-radius:18px;background:rgba(255,255,255,.05);padding:14px;display:grid;gap:10px}.generated-link{word-break:break-all;color:#dce7ff;font-size:13px;line-height:1.4}.hint{color:#aab6ce;font-size:13px;line-height:1.5;margin:0}
+    .preview-panel{position:sticky;top:18px;padding:18px}.client-phone{border-radius:34px;background:#e9eef7;padding:10px;max-width:430px;margin:0 auto;color:var(--navy);box-shadow:0 30px 70px rgba(0,0,0,.35)}.phone-bar{height:22px;display:flex;justify-content:center;align-items:center}.phone-dot{width:88px;height:7px;background:#c8d1df;border-radius:999px}
+    .mini-page{background:#f4f7fb;border-radius:24px;padding:14px;min-height:540px;overflow:hidden}
+    .mini-hero{background:linear-gradient(135deg,var(--green),var(--blue));border-radius:22px;color:white;padding:18px;position:relative;overflow:hidden}.mini-hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.09) 0 14px,transparent 14px 54px);opacity:.65}.mini-hero>*{position:relative}
+    .mini-title{font-size:26px;font-weight:950;letter-spacing:-.04em;margin:2px 0 10px}
+    .mini-share-card{background:linear-gradient(115deg,#098a42,#1a3291);border-radius:999px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(10,22,60,.12)}
+    .mini-share-card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 12px,transparent 12px 42px);opacity:.55}.mini-share-card:after{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:20%;background:rgba(255,217,61,.94);transform:rotate(-16deg);z-index:0}
+    .mini-share-card>*{position:relative;z-index:1}
+    .mini-row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
+    .flag-box{width:70px;height:70px;border-radius:24px;background:#fff;margin:0 auto 10px;display:grid;place-items:center;overflow:hidden}.flag-box img{width:100%;height:100%;object-fit:cover;display:block}.flag-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:13px;font-weight:900;color:#415272;padding:6px;text-align:center}
+    .score-box{background:#fff;color:#101728;border-radius:22px;padding:14px 20px;font-size:34px;font-weight:950;white-space:nowrap}
+    .team-name{color:#fff;font-size:20px;font-weight:900}
+    .admin-note{margin-top:16px;background:rgba(255,217,61,.1);border:1px solid rgba(255,217,61,.24);border-radius:18px;padding:14px;color:#ffeeb0;font-size:13px;line-height:1.45}
+    @media(max-width:980px){main{grid-template-columns:1fr}.preview-panel{position:static}.grid-2{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.pill{white-space:normal}}
+    @media(max-width:560px){header{padding:20px 14px 8px}main{padding:16px 10px 42px}.panel,.preview-panel,.client-phone,.mini-page{border-radius:22px}.panel-head,form{padding:18px}.mini-title{font-size:22px}.flag-box{width:70px;height:70px}.score-box{font-size:34px;padding:14px 18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">PP</div>
+      <div>
+        <h1>Painel Admin</h1>
+        <p class="desc">Configure a campanha, a logo da empresa e gere o link público do cliente.</p>
+      </div>
+    </div>
+    <div class="pill">Área separada do cliente</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <div class="eyebrow">Configuração da campanha</div>
+        <h2>Dados que o dono da empresa preenche</h2>
+        <p class="desc">O cliente recebe somente o link da página pública e não acessa o painel administrativo.</p>
+      </div>
+
+      <form id="adminForm">
+        <div class="grid-2">
+          <label>Nome da empresa
+            <input id="empresa" value="Dona Brownie" />
+          </label>
+          <label>@ da empresa no Instagram
+            <input id="instagramEmpresa" value="@donabrownie" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>Iniciais de fallback
+            <input id="logo" value="PP" maxlength="4" />
+          </label>
+          <label>WhatsApp para receber validações
+            <input id="whatsappEmpresa" value="5511999999999" placeholder="Ex: 5511999999999" />
+          </label>
+        </div>
+
+        <div class="logo-uploader">
+          <label>Logo da empresa por URL
+            <input id="logoImgUrl" value="" placeholder="Cole a URL da logo (opcional)" />
+          </label>
+          <label>ou envie um arquivo de logo
+            <input id="logoFile" type="file" accept="image/*" />
+          </label>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div class="logo-preview" id="logoPreview"><img id="logoPreviewImg" alt="Prévia da logo"><span id="logoPreviewText">PP</span></div>
+            <p class="small-note">Se houver logo, ela aparecerá na página do cliente. Se não houver, o sistema usa as iniciais.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <label>Nome da campanha
+            <input id="campanha" value="Dona Brownie" />
+          </label>
+          <label>Valor mínimo da compra
+            <input id="valorMinimo" value="R$50,00" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>Data/hora limite
+            <input id="limite" value="Até 19h30 antes do jogo" />
+          </label>
+          <label>Prêmio
+            <input id="premio" value="1 corte grátis" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>Time 1
+            <input id="timeA" value="Brasil" />
+          </label>
+          <label>URL da bandeira/imagem do time 1
+            <input id="flagA" value="https://flagcdn.com/w320/br.png" placeholder="Cole a URL da imagem" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>Time 2
+            <input id="timeB" value="Escócia" />
+          </label>
+          <label>URL da bandeira/imagem do time 2
+            <input id="flagB" value="https://flagcdn.com/w320/gb-sct.png" placeholder="Cole a URL da imagem" />
+          </label>
+        </div>
+
+        <label>Regra resumida da promoção
+          <textarea id="regra">Compras acima de R$50,00 dão direito a 1 palpite. Para validar, poste o card nos stories e marque a empresa.</textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="button" id="gerarLink">Gerar link do cliente</button>
+          <a class="btn secondary" id="abrirCliente" href="palpite_cliente_sticker.html" target="_blank">Abrir página do cliente</a>
+        </div>
+
+        <div class="link-box">
+          <strong>Link público para enviar ao cliente:</strong>
+          <div class="generated-link" id="linkCliente">Clique em “Gerar link do cliente”.</div>
+          <div class="actions">
+            <button class="success" type="button" id="copiarLink">Copiar link</button>
+          </div>
+          <p class="hint">Neste protótipo, a logo do arquivo enviado é convertida para a URL do cliente automaticamente.</p>
+        </div>
+      </form>
+    </section>
+
+    <aside class="preview-panel">
+      <div class="client-phone">
+        <div class="phone-bar"><div class="phone-dot"></div></div>
+        <div class="mini-page">
+          <div class="mini-hero">
+            <div class="mini-title">Prévia do story sticker</div>
+            <div class="mini-share-card">
+              <div class="mini-row">
+                <div>
+                  <div class="flag-box"><img id="prevFlagA" alt="Time 1"><div class="flag-fallback" id="prevFallbackA">Brasil</div></div>
+                  <div class="team-name" id="prevTimeA">Brasil</div>
+                </div>
+                <div class="score-box">2 x 1</div>
+                <div>
+                  <div class="flag-box"><img id="prevFlagB" alt="Time 2"><div class="flag-fallback" id="prevFallbackB">Escócia</div></div>
+                  <div class="team-name" id="prevTimeB">Escócia</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="admin-note">Agora o card de postagem fica em formato story sticker: menor, horizontal e com apenas times e placar.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const ids = ["empresa","instagramEmpresa","logo","whatsappEmpresa","campanha","valorMinimo","limite","premio","timeA","flagA","timeB","flagB","regra","logoImgUrl"];
+    const $ = id => document.getElementById(id);
+    let uploadedLogoData = '';
+
+    function cleanInstagram(v){v=(v||'').trim();return !v?'':(v.startsWith('@')?v:'@'+v)}
+    function currentData(){const data={}; ids.forEach(id => data[id] = $(id).value.trim()); data.instagramEmpresa = cleanInstagram(data.instagramEmpresa); data.logoImage = uploadedLogoData || data.logoImgUrl || ''; return data;}
+    function setImg(imgId, fallbackId, src, text){ const img=$(imgId), fb=$(fallbackId); if(!src){img.style.display='none'; fb.style.display='grid'; fb.textContent=text; return;} img.onload=()=>{img.style.display='block'; fb.style.display='none';}; img.onerror=()=>{img.style.display='none'; fb.style.display='grid'; fb.textContent=text;}; img.src=src; }
+    function updateLogoPreview(){ const data=currentData(); const img=$('logoPreviewImg'); const txt=$('logoPreviewText'); if(data.logoImage){img.style.display='block'; txt.style.display='none'; img.src=data.logoImage;} else {img.style.display='none'; txt.style.display='grid'; txt.textContent=(data.logo||'PP').toUpperCase();} }
+    function updatePreview(){ const data=currentData(); $('prevTimeA').textContent=data.timeA||'Time 1'; $('prevTimeB').textContent=data.timeB||'Time 2'; setImg('prevFlagA','prevFallbackA',data.flagA,data.timeA||'Time 1'); setImg('prevFlagB','prevFallbackB',data.flagB,data.timeB||'Time 2'); updateLogoPreview(); }
+    async function fileToDataURL(file){ return await new Promise((resolve,reject)=>{ const fr=new FileReader(); fr.onload=()=>resolve(fr.result); fr.onerror=reject; fr.readAsDataURL(file); }); }
+    $('logoFile').addEventListener('change', async (e)=>{ const file=e.target.files && e.target.files[0]; if(file){ uploadedLogoData = await fileToDataURL(file); updatePreview(); }});
+    $('logoImgUrl').addEventListener('input', ()=>{ if($('logoImgUrl').value.trim()) uploadedLogoData=''; updatePreview(); });
+    ids.forEach(id => { const el=$(id); if(el) el.addEventListener('input', updatePreview); });
+    updatePreview();
+
+    async function makeClientURL(){
+      const data = currentData();
+      const url = new URL('palpite_cliente_sticker.html', window.location.href);
+      const map = {empresa:'empresa', instagramEmpresa:'instaEmpresa', logo:'logo', whatsappEmpresa:'wa', campanha:'campanha', valorMinimo:'valor', limite:'limite', premio:'premio', timeA:'timeA', flagA:'flagA', timeB:'timeB', flagB:'flagB', regra:'regra', logoImage:'logoImage'};
+      Object.entries(map).forEach(([key,param]) => url.searchParams.set(param, data[key] || ''));
+      return url.toString();
+    }
+    $('gerarLink').addEventListener('click', async ()=>{ const link = await makeClientURL(); $('linkCliente').textContent=link; $('abrirCliente').href=link; });
+    $('copiarLink').addEventListener('click', async ()=>{ const link = $('linkCliente').textContent.includes('palpite_cliente_sticker.html') ? $('linkCliente').textContent : await makeClientURL(); $('linkCliente').textContent=link; $('abrirCliente').href=link; try{await navigator.clipboard.writeText(link); $('copiarLink').textContent='Link copiado!'; setTimeout(()=> $('copiarLink').textContent='Copiar link',1700);}catch(e){alert('Não consegui copiar automaticamente. Selecione o link e copie manualmente.');} });
+  </script>
+</body>
+</html>
